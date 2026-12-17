@@ -69,7 +69,11 @@ export default function Dashboard() {
           : await request(action === 'login' ? 'POST' : 'PATCH', signal, data)
       if (signal.aborted) return
       if (action === 'login' && response.status === 401) {
-        setNotice('Sign-in failed. Check your admin email and password.')
+        setNotice('Sign-in failed. Use the email and password for the authorized Firebase account.')
+        return
+      }
+      if (action === 'login' && response.status === 502) {
+        setNotice('Firebase sign-in is unavailable. Check the server logs for the authentication error.')
         return
       }
       const stale = action === 'update' && response.status === 409

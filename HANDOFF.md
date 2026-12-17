@@ -1,5 +1,13 @@
 # Olyss session handoff
 
+## 17 December 2026 update
+
+Latest issue: the reported response changed to POST 401. The owner confirmed the Firebase and Netlify UID match and the Firebase sign-in date updated today. This does not identify the rejection step. The local changes add sanitized `[admin-auth]` categories and a read-only account check. See [troubleshooting](README.md#troubleshooting-admin-sign-in). Before diagnosing further check whether the updated code is deployed. The previous deployment does not record these categories.
+
+The owner deployed to `https://olyss.netlify.app`. The reported admin GET 503 occurs before Firebase access. The local credential path and ignored environment files do not transfer to Netlify through Git. See [Netlify production](README.md#netlify-production) for the import helper. A local test of the exact import returned 401 when signed out and 503 with each required setting omitted. The live environment and redeploy still need verification. This workspace could not reach the live endpoint and had no authenticated Netlify connection at the time of the check.
+
+## Previous session
+
 Saved 16 December 2026 in `D:\Olyss`. Resume with live Firebase verification for the existing enquiry inbox. The site is built. Preserve the approved design and existing components.
 
 ## Where we stopped

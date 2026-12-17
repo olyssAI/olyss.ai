@@ -1,5 +1,5 @@
 import { read, sameOrigin } from '@/guard'
-import { adminReady, login, session, sessionCookie } from '@/server/admin-auth'
+import { adminReady, AuthThrottled, login, session, sessionCookie } from '@/server/admin-auth'
 import { readInbox, updateStatus } from '@/server/firestore'
 import { statuses } from '@/inbox'
 
@@ -33,7 +33,8 @@ export async function POST(req: Request) {
   try {
     const cookie = await login(data.email.trim(), data.password)
     return cookie ? reply(200, { ok: true }, cookie) : reply(401)
-  } catch {
+  } catch (error) {
+    if (error instanceof AuthThrottled) return reply(429)
     return reply(502)
   }
 }

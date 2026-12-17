@@ -8,7 +8,7 @@ const vm = require('node:vm')
 
 // Run the actual server handlers against in-memory providers. No network access.
 const site = 'https://test.invalid'
-function server(endpoint, provider, settings = {}) {
+function server(endpoint, provider, settings = {}, warn = () => {}) {
   const env = {
     SITE_ORIGIN: site,
     ENQUIRY_WEBHOOK_URL: site + '/inbox',
@@ -34,6 +34,7 @@ function server(endpoint, provider, settings = {}) {
       exports,
       require: resolve,
       process: { env },
+      console: { warn },
       Buffer,
       Response,
       AbortSignal,
@@ -286,6 +287,98 @@ test('Firestore saves once, ignores retries after resolution and never acknowled
   assert.equal((await failed.post(enquiry)).status, 502)
   const partial = server('enquiries', provider, { ...fixture, FIREBASE_SERVICE_ACCOUNT_JSON: '' })
   assert.equal((await partial.post(enquiry)).status, 503)
+})
+test('admin errors identify the failing step in server logs without disclosing private data', async () => {
+  const credentials = { email: 'sample@example.invalid', password: 'private-test-password' }
+  const warnings = []
+  let signIn
+  const { post } = server(
+    'admin',
+    async (url) => {
+      if (url.includes('accounts:lookup?'))
+        return Response.json({ error: { message: 'INVALID_ID_TOKEN' } }, { status: 400 })
+      return signIn
+    },
+    fixture,
+    (...args) => warnings.push(args.join(' ')),
+  )
+  for (const [payload, providerStatus, expected, category] of [
+    [
+      { error: { message: 'INVALID_LOGIN_CREDENTIALS : ' + credentials.email } },
+      400,
+      401,
+      'sign-in/INVALID_LOGIN_CREDENTIALS',
+    ],
+    [{ localId: 'different', idToken: 'private-token' }, 200, 401, 'ADMIN_UID_MISMATCH'],
+    [{ localId: uid, idToken: 'aa.bb.cc' }, 200, 401, 'lookup/INVALID_ID_TOKEN'],
+    [{ error: { message: credentials.password } }, 400, 401, 'sign-in/HTTP_400'],
+    [
+      { error: { message: 'API key not valid', details: [{ reason: 'API_KEY_INVALID' }] } },
+      400,
+      502,
+      'sign-in/API_KEY_INVALID',
+    ],
+    [
+      { error: { message: 'TOO_MANY_ATTEMPTS_TRY_LATER' } },
+      400,
+      429,
+      'sign-in/TOO_MANY_ATTEMPTS_TRY_LATER',
+    ],
+  ]) {
+    signIn = Response.json(payload, { status: providerStatus })
+    const res = await post(credentials)
+    assert.equal(res.status, expected)
+    assert.equal(res.headers.get('set-cookie'), null)
+    assert.deepEqual(await res.json(), {})
+    assert.deepEqual(warnings.splice(0), ['[admin-auth] ' + category])
+  }
+})
+test('password acceptance alone cannot issue an admin session for another project or provider', async () => {
+  const now = Math.floor(Date.now() / 1000)
+  const credentials = { email: 'sample@example.invalid', password: 'private-test-password' }
+  const warnings = []
+  let overrides
+  const { post } = server(
+    'admin',
+    async (url) => {
+      if (url.includes('accounts:lookup?'))
+        return Response.json({
+          users: [{ localId: uid, email: credentials.email, validSince: String(now - 1) }],
+        })
+      const claims = {
+        sub: uid,
+        aud: project,
+        iss: 'https://securetoken.google.com/' + project,
+        auth_time: now,
+        exp: now + 3600,
+        firebase: { sign_in_provider: 'password' },
+        ...overrides,
+      }
+      return Response.json({
+        localId: uid,
+        idToken: 'aa.' + Buffer.from(JSON.stringify(claims)).toString('base64url') + '.bb',
+      })
+    },
+    { ...fixture, FIREBASE_PROJECT_ID: ' ' + project + ' ', FIREBASE_ADMIN_UID: uid + '\r\n' },
+    (...args) => warnings.push(args.join(' ')),
+  )
+  for (const [claims, reason] of [
+    [{ aud: 'another-project' }, 'TOKEN_PROJECT_MISMATCH'],
+    [{ firebase: { sign_in_provider: 'google.com' } }, 'PROVIDER_MISMATCH'],
+    [{ auth_time: now - 30 }, 'TOKEN_EXPIRED_OR_REVOKED'],
+    [{ sub: 'other' }, 'TOKEN_UID_MISMATCH'],
+  ]) {
+    overrides = claims
+    const res = await post(credentials)
+    assert.equal(res.status, 401)
+    assert.equal(res.headers.get('set-cookie'), null)
+    assert.deepEqual(warnings.splice(0), ['[admin-auth] ' + reason])
+  }
+  overrides = {}
+  const ok = await post(credentials)
+  assert.equal(ok.status, 200)
+  assert.ok(ok.headers.get('set-cookie'))
+  assert.equal(warnings.length, 0)
 })
 test('only the active Firebase admin can page through enquiries and edit a matching status version', async () => {
   const now = Math.floor(Date.now() / 1000)

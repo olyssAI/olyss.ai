@@ -52,6 +52,32 @@ The server validates the Firebase session and configured UID on every read or up
 
 Firebase storage uses the submission ID as a document ID. A successful save is required before the visitor sees confirmation. A retry with identical fields preserves any status changes. Email or webhook notifications are optional and run once in the background after creation. A failed notification leaves the message in the inbox. With all Firebase settings empty the previous email or webhook delivery mode remains available. With no destination configured, the public form offers a clipboard fallback.
 
+### Netlify production
+
+The Windows path in `GOOGLE_APPLICATION_CREDENTIALS` only works locally. The deployed function needs the service account JSON. From the configured Windows workspace, run `node scripts/netlify-env.cjs` to check the settings locally. Run `node scripts/netlify-env.cjs --copy` when ready to paste. This places the private production settings on the clipboard. Use a trusted machine with clipboard sync and history disabled.
+
+1. Open [Olyss environment variables](https://app.netlify.com/projects/olyss/configuration/env). Select **Add a variable → Import from a .env file**. Paste into Netlify only. The helper includes `SITE_ORIGIN=https://olyss.netlify.app`, the project ID, web API key, admin UID and `FIREBASE_SERVICE_ACCOUNT_JSON`. It excludes local paths.
+2. Choose Production and enable Functions. Include Builds for `SITE_ORIGIN` so generated metadata points to the live site. If your plan only supports All scopes, that includes Functions. Select Update conflicts for these five settings if required. Check the existing scopes after merging. Treat the service account as a secret. Clear the clipboard after importing.
+3. [Trigger a new production deploy](https://app.netlify.com/projects/olyss/deploys). Settings are applied per deploy. See [Netlify's function environment guide](https://docs.netlify.com/build/functions/environment-variables/).
+4. Visit [the admin page](https://olyss.netlify.app/admin) in a private window. A signed-out GET to `/api/admin` returns 401 and enables the login form. A 503 from that route means the configuration check failed before any Firebase call. A 401 alone does not verify Firebase connectivity.
+
+### Troubleshooting admin sign-in
+
+If a signed-out GET returns 401, the login form can open. A POST returning 401 means sign-in or authorization failed. An origin mismatch is a 403. Firestore reads start after a successful sign-in.
+
+Run `node scripts/check-admin.cjs` from the configured workspace to check the local Firebase web project and the configured admin's account. This performs a read-only lookup. It never signs in or requests a password. A 403 during this lookup can mean the service account has Firestore access only. Use the Firebase Authentication console in that case. The script cannot inspect Netlify's deployed variables.
+
+After deploying the current code, retry once and find the matching `[admin-auth]` line in Netlify function logs. Share only the category. Keep full request bodies, tokens, environment files and passwords private.
+
+| Server log | Check |
+| --- | --- |
+| `sign-in/INVALID_LOGIN_CREDENTIALS` | Confirm the intended Firebase account and web API key belong to the same project. |
+| `ADMIN_UID_MISMATCH` | Compare the account UID with the value in the active production deploy. |
+| `TOKEN_PROJECT_MISMATCH` | Compare the project ID with the project that issued the web API key. |
+| `lookup/INVALID_ID_TOKEN` | Firebase rejected the session token during account lookup. Check the project configuration and token revocation. |
+| `MFA_REQUIRED` | The account requires a second factor. The current form cannot complete that challenge. |
+| `TOKEN_EXPIRED_OR_REVOKED` | Check for a recent password reset, token revocation or clock discrepancy. |
+
 ## Optional notifications
 
 Both the Contact and Custom AI services forms use `/api/enquiries`. The destination for direct email is fixed in `src/app/api/enquiries/route.ts`. Configure the following server environment variables for automatic email delivery and restart the server.

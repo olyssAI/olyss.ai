@@ -5,7 +5,7 @@ import { statuses, type EnquiryRecord, type Status, type Submission } from '@/in
 
 const collection = 'olyssEnquiries'
 const oauth = 'https://oauth2.googleapis.com/token'
-const project = process.env.FIREBASE_PROJECT_ID
+const project = process.env.FIREBASE_PROJECT_ID?.trim()
 export const storageRequested = !!(
   project ||
   process.env.GOOGLE_APPLICATION_CREDENTIALS ||
