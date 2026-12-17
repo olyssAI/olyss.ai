@@ -2,6 +2,8 @@
 
 ## 17 December 2026 update
 
+The owner wants the administrator UID managed directly in Netlify. The UID was removed from local dotenv settings and excluded from the four-setting import helper. Keep `FIREBASE_ADMIN_UID` in Netlify Production with Functions scope. A plain local preview now has the inbox disabled. This configuration change does not diagnose a live POST 401 by itself.
+
 Latest issue: the reported response changed to POST 401. The owner confirmed the Firebase and Netlify UID match and the Firebase sign-in date updated today. This does not identify the rejection step. The local changes add sanitized `[admin-auth]` categories and a read-only account check. See [troubleshooting](README.md#troubleshooting-admin-sign-in). Before diagnosing further check whether the updated code is deployed. The previous deployment does not record these categories.
 
 The owner deployed to `https://olyss.netlify.app`. The reported admin GET 503 occurs before Firebase access. The local credential path and ignored environment files do not transfer to Netlify through Git. See [Netlify production](README.md#netlify-production) for the import helper. A local test of the exact import returned 401 when signed out and 503 with each required setting omitted. The live environment and redeploy still need verification. This workspace could not reach the live endpoint and had no authenticated Netlify connection at the time of the check.
@@ -12,7 +14,7 @@ Saved 16 December 2026 in `D:\Olyss`. Resume with live Firebase verification for
 
 ## Where we stopped
 
-- The owner supplied the Firebase web configuration, admin UID and service account for project `olyss-92f67`. They are configured locally. The key matched the project and passed a local RSA signing test. Do not ask for the credentials again or paste them into logs, documentation or chat.
+- The owner supplied the Firebase web configuration, admin UID and service account for project `olyss-92f67`. The key matched the project and passed a local RSA signing test. Do not ask for the credentials again or paste them into logs, documentation or chat.
 - The private server configuration is in ignored `.env.local` and `.env.development.local`. The service account was moved from the project root to ignored `.secrets/firebase-admin.json`. Keep it out of public files and source control.
 - The sign-in page worked at [development](http://localhost:3000/admin) and [production preview](http://127.0.0.1:3001/admin). Both returned HTTP 401 with no inbox data when signed out. Use these exact origins for the local forms. Check which processes are running before restarting anything. See [README](README.md) for startup commands.
 - **Live Firebase access is unverified.** The workspace denied outbound Google OAuth and Firebase Auth project requests with `EACCES`. The read-only check stopped before reaching Firestore. No real sign-in, live enquiry, notification, rules deployment or public deployment was confirmed.

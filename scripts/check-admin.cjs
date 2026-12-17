@@ -25,9 +25,14 @@ async function request(label, url, options = {}) {
 }
 
 async function check() {
+  const uid = process.env.FIREBASE_ADMIN_UID?.trim()
+  if (!uid) {
+    console.error('Admin lookup skipped. FIREBASE_ADMIN_UID must be supplied by the hosting environment.')
+    process.exitCode = 1
+    return
+  }
   const env = parseEnv(readFileSync(resolve(root, '.env.local'), 'utf8'))
   const project = env.FIREBASE_PROJECT_ID.trim()
-  const uid = env.FIREBASE_ADMIN_UID.trim()
   const apiKey = env.FIREBASE_WEB_API_KEY.trim()
   const key = JSON.parse(
     (
@@ -36,7 +41,6 @@ async function check() {
     ).trim(),
   )
   if (
-    !uid ||
     !apiKey ||
     project !== 'olyss-92f67' ||
     key.project_id !== project ||

@@ -28,7 +28,6 @@ function prepare() {
     SITE_ORIGIN: 'https://olyss.netlify.app',
     FIREBASE_PROJECT_ID: local.FIREBASE_PROJECT_ID,
     FIREBASE_WEB_API_KEY: local.FIREBASE_WEB_API_KEY,
-    FIREBASE_ADMIN_UID: local.FIREBASE_ADMIN_UID,
     FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({
       type,
       project_id,
@@ -43,7 +42,11 @@ function prepare() {
   })
   const payload = lines.join('\n')
   const parsed = parseEnv(payload)
-  if (Object.keys(settings).some((name) => parsed[name] !== settings[name])) throw Error()
+  if (
+    'FIREBASE_ADMIN_UID' in parsed ||
+    Object.keys(settings).some((name) => parsed[name] !== settings[name])
+  )
+    throw Error()
   return payload
 }
 
@@ -58,7 +61,7 @@ function main() {
   }
   if (process.argv[2] !== '--copy') {
     console.log(
-      'Five settings validated for https://olyss.netlify.app. Use --copy for the Windows clipboard.',
+      'Four settings validated for https://olyss.netlify.app. Manage FIREBASE_ADMIN_UID directly in Netlify. Use --copy for the Windows clipboard.',
     )
     return
   }

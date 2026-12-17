@@ -41,14 +41,13 @@ Open [the local inbox](http://127.0.0.1:3001/admin) or visit `/admin` on the dep
 SITE_ORIGIN=http://127.0.0.1:3001
 FIREBASE_PROJECT_ID=your-project-id
 FIREBASE_WEB_API_KEY=your-web-api-key
-FIREBASE_ADMIN_UID=your-admin-uid
 GOOGLE_APPLICATION_CREDENTIALS=C:/private/olyss-service-account.json
 ```
 
 5. If your host cannot mount a private file, use the complete JSON as a secret named `FIREBASE_SERVICE_ACCOUNT_JSON` in place of the file path. Never use a `NEXT_PUBLIC_` prefix. Rebuild and restart after setup. Configure the reverse proxy to overwrite X-Real-IP and rate-limit both public submissions and sign-in attempts. Keep passwords, cookies, tokens and message bodies out of logs.
 6. In a private window confirm that `/api/admin` gives 401 while signed out. Sign in to `/admin` using the one authorized account. Check an approved test enquiry from each form in an isolated test project, update a status, refresh, and sign out. Keep optional delivery settings blank during the test. Agree on data retention and restrict project console access before accepting real enquiries.
 
-The server validates the Firebase session and configured UID on every read or update. The HttpOnly cookie expires within one hour. To change the administrator, update the UID and restart the server. Disable the old account in Firebase Authentication if appropriate.
+The server validates the Firebase session and configured UID on every read or update. The HttpOnly cookie expires within one hour. Manage the administrator directly in Netlify. Keep the UID out of local dotenv files. A local preview without an injected UID keeps the inbox disabled.
 
 Firebase storage uses the submission ID as a document ID. A successful save is required before the visitor sees confirmation. A retry with identical fields preserves any status changes. Email or webhook notifications are optional and run once in the background after creation. A failed notification leaves the message in the inbox. With all Firebase settings empty the previous email or webhook delivery mode remains available. With no destination configured, the public form offers a clipboard fallback.
 
@@ -56,8 +55,8 @@ Firebase storage uses the submission ID as a document ID. A successful save is r
 
 The Windows path in `GOOGLE_APPLICATION_CREDENTIALS` only works locally. The deployed function needs the service account JSON. From the configured Windows workspace, run `node scripts/netlify-env.cjs` to check the settings locally. Run `node scripts/netlify-env.cjs --copy` when ready to paste. This places the private production settings on the clipboard. Use a trusted machine with clipboard sync and history disabled.
 
-1. Open [Olyss environment variables](https://app.netlify.com/projects/olyss/configuration/env). Select **Add a variable → Import from a .env file**. Paste into Netlify only. The helper includes `SITE_ORIGIN=https://olyss.netlify.app`, the project ID, web API key, admin UID and `FIREBASE_SERVICE_ACCOUNT_JSON`. It excludes local paths.
-2. Choose Production and enable Functions. Include Builds for `SITE_ORIGIN` so generated metadata points to the live site. If your plan only supports All scopes, that includes Functions. Select Update conflicts for these five settings if required. Check the existing scopes after merging. Treat the service account as a secret. Clear the clipboard after importing.
+1. In [Olyss environment variables](https://app.netlify.com/projects/olyss/configuration/env), set `FIREBASE_ADMIN_UID` directly to the exact Firebase Authentication UID for the authorized account. Use Production with Functions enabled. Keep the existing value if it already matches.
+2. For the other four settings select **Add a variable → Import from a .env file**. The helper includes `SITE_ORIGIN=https://olyss.netlify.app`, the project ID, web API key and `FIREBASE_SERVICE_ACCOUNT_JSON`. It excludes the UID and local paths. Choose Production and enable Functions. Include Builds for `SITE_ORIGIN` so generated metadata points to the live site. If your plan only supports All scopes, that includes Functions. Check the existing scopes after merging. Treat the service account as a secret. Clear the clipboard after importing.
 3. [Trigger a new production deploy](https://app.netlify.com/projects/olyss/deploys). Settings are applied per deploy. See [Netlify's function environment guide](https://docs.netlify.com/build/functions/environment-variables/).
 4. Visit [the admin page](https://olyss.netlify.app/admin) in a private window. A signed-out GET to `/api/admin` returns 401 and enables the login form. A 503 from that route means the configuration check failed before any Firebase call. A 401 alone does not verify Firebase connectivity.
 
@@ -65,7 +64,7 @@ The Windows path in `GOOGLE_APPLICATION_CREDENTIALS` only works locally. The dep
 
 If a signed-out GET returns 401, the login form can open. A POST returning 401 means sign-in or authorization failed. An origin mismatch is a 403. Firestore reads start after a successful sign-in.
 
-Run `node scripts/check-admin.cjs` from the configured workspace to check the local Firebase web project and the configured admin's account. This performs a read-only lookup. It never signs in or requests a password. A 403 during this lookup can mean the service account has Firestore access only. Use the Firebase Authentication console in that case. The script cannot inspect Netlify's deployed variables.
+The optional `node scripts/check-admin.cjs` diagnostic requires the host to supply `FIREBASE_ADMIN_UID` through the process environment. It skips the lookup when the variable is absent. It uses local credentials for a read-only check and cannot inspect Netlify's deployed variables.
 
 After deploying the current code, retry once and find the matching `[admin-auth]` line in Netlify function logs. Share only the category. Keep full request bodies, tokens, environment files and passwords private.
 

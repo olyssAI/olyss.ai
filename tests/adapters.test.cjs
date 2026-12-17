@@ -288,6 +288,19 @@ test('Firestore saves once, ignores retries after resolution and never acknowled
   const partial = server('enquiries', provider, { ...fixture, FIREBASE_SERVICE_ACCOUNT_JSON: '' })
   assert.equal((await partial.post(enquiry)).status, 503)
 })
+test('admin access requires a UID supplied by the function environment', async () => {
+  let calls = 0
+  const provider = async () => {
+    calls++
+    return new Response(null, { status: 400 })
+  }
+  const missing = server('admin', provider, { ...fixture, FIREBASE_ADMIN_UID: undefined })
+  assert.equal((await missing.call('GET')).status, 503)
+  assert.equal((await missing.post({ email: 'sample@example.invalid', password: 'test' })).status, 503)
+  const configured = server('admin', provider, fixture)
+  assert.equal((await configured.call('GET')).status, 401)
+  assert.equal(calls, 0)
+})
 test('admin errors identify the failing step in server logs without disclosing private data', async () => {
   const credentials = { email: 'sample@example.invalid', password: 'private-test-password' }
   const warnings = []
