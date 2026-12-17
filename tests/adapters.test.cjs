@@ -288,6 +288,59 @@ test('Firestore saves once, ignores retries after resolution and never acknowled
   const partial = server('enquiries', provider, { ...fixture, FIREBASE_SERVICE_ACCOUNT_JSON: '' })
   assert.equal((await partial.post(enquiry)).status, 503)
 })
+test('Netlify primary URL works without SITE_ORIGIN and still enforces the exact origin', async () => {
+  const origin = 'https://www.olyss.ai'
+  let calls = 0
+  const provider = async () => {
+    calls++
+    return new Response(null, { status: 400 })
+  }
+  const settings = { ...fixture, SITE_ORIGIN: undefined, URL: origin + '/' }
+  const auth = server('admin', provider, settings)
+  const credentials = { email: 'sample@example.invalid', password: 'synthetic' }
+  assert.equal((await auth.call('GET')).status, 401)
+  for (const other of [
+    'https://olyss.netlify.app',
+    'https://www.olyss.ai.example.com',
+    'https://olyss.ai',
+  ]) {
+    assert.equal((await auth.call('POST', credentials, '', '', other)).status, 403)
+  }
+  assert.equal((await auth.call('POST', credentials, '', '', origin)).status, 401)
+  assert.equal(calls, 1)
+  const form = server(
+    'enquiries',
+    async (url) => (url === oauth ? access() : Response.json(document())),
+    settings,
+  )
+  assert.equal((await form.call('POST', enquiry, '', '', origin)).status, 200)
+  const explicit = server('admin', provider, { ...settings, SITE_ORIGIN: site })
+  assert.equal((await explicit.call('DELETE', undefined, '', '', origin)).status, 403)
+  assert.equal((await explicit.call('DELETE')).status, 200)
+})
+test('misconfigured origins and missing Firebase values are diagnosed separately', async () => {
+  for (const [settings, category, key] of [
+    [{ SITE_ORIGIN: undefined, URL: undefined }, 'SITE_ORIGIN', 'SITE_ORIGIN'],
+    [{ SITE_ORIGIN: '', URL: 'https://olyss.ai.example.invalid' }, 'SITE_ORIGIN', 'SITE_ORIGIN'],
+    [{ SITE_ORIGIN: 'www.olyss.ai', URL: 'https://olyss.ai' }, 'SITE_ORIGIN', 'SITE_ORIGIN'],
+    [{ FIREBASE_ADMIN_UID: ' ' }, 'FIREBASE', 'FIREBASE_ADMIN_UID'],
+    [{ FIREBASE_WEB_API_KEY: '' }, 'FIREBASE', 'FIREBASE_WEB_API_KEY'],
+    [{ FIREBASE_PROJECT_ID: 'bad ID' }, 'FIREBASE', 'FIREBASE_PROJECT_ID'],
+    [{ FIREBASE_SERVICE_ACCOUNT_JSON: ' ' }, 'FIREBASE', 'FIREBASE_SERVICE_ACCOUNT_JSON'],
+  ]) {
+    const warnings = []
+    const auth = server(
+      'admin',
+      () => assert.fail('Unexpected network call'),
+      { ...fixture, ...settings },
+      (...args) => warnings.push(args.join(' ')),
+    )
+    const res = await auth.call('GET')
+    assert.equal(res.status, 503)
+    assert.deepEqual(await res.json(), { code: category })
+    assert.deepEqual(warnings, ['[admin-config] Missing or invalid settings ' + key])
+  }
+})
 test('admin access requires a UID supplied by the function environment', async () => {
   let calls = 0
   const provider = async () => {

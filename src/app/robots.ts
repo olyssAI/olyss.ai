@@ -1,7 +1,7 @@
+import { siteOrigin } from '@/server/site-origin'
 export default function robots() {
-  const origin = process.env.SITE_ORIGIN
   return {
-    rules: { userAgent: '*', disallow: origin ? '/api/' : '/' },
-    sitemap: origin ? new URL('/sitemap.xml', origin).href : undefined,
+    rules: { userAgent: '*', disallow: siteOrigin ? '/api/' : '/' },
+    sitemap: siteOrigin ? new URL('/sitemap.xml', siteOrigin).href : undefined,
   }
 }

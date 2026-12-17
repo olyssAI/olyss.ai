@@ -7,7 +7,8 @@ import { chromium } from 'playwright'
 Object.assign(process.env, {
   NODE_ENV: 'production',
   NEXT_TELEMETRY_DISABLED: '1',
-  SITE_ORIGIN: 'https://www.olyss.ai',
+  SITE_ORIGIN: '',
+  URL: 'https://www.olyss.ai',
   FIREBASE_PROJECT_ID: 'test-only',
   FIREBASE_ADMIN_UID: 'test-admin',
   FIREBASE_WEB_API_KEY: 'test-key',

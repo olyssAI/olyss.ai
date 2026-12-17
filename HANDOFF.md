@@ -2,6 +2,8 @@
 
 ## 17 December 2026 update
 
+After another deploy the owner reported a setup message and a missing SITE_ORIGIN. The new origin resolver uses Netlify's built-in URL for the three known Olyss addresses if SITE_ORIGIN is blank. The admin GET 503 logs missing setting names under [admin-config]. Keep FIREBASE_ADMIN_UID managed directly on Netlify. Confirm the live deployment separately.
+
 The owner next reported a GET 401 from the Netlify address. A signed-out session check can return this normally. Check the login POST and the following GET on the active custom domain. The updated admin page redirects from the default Netlify hostname to the configured Olyss custom domain and skips the inbox request on a fresh signed-out visit. The import helper now excludes both SITE_ORIGIN and FIREBASE_ADMIN_UID. Run `node tests/admin-origin.mjs` after a production build to verify routing locally.
 
 The owner wants the administrator UID managed directly in Netlify. The UID was removed from local dotenv settings and excluded from the import helper. Keep `FIREBASE_ADMIN_UID` in Netlify Production with Functions scope. A plain local preview now has the inbox disabled. This configuration change does not diagnose a live POST 401 by itself.

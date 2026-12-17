@@ -1,5 +1,6 @@
 import { modules } from '@/model'
 import { products } from '@/products'
+import { siteOrigin } from '@/server/site-origin'
 export default function sitemap() {
   return [
     '/',
@@ -9,5 +10,5 @@ export default function sitemap() {
     ...products.map((p) => '/products/' + p.id),
     '/contact',
     '/privacy',
-  ].map((path) => ({ url: new URL(path, process.env.SITE_ORIGIN || 'http://localhost:3000').href }))
+  ].map((path) => ({ url: new URL(path, siteOrigin || 'http://localhost:3000').href }))
 }

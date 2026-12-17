@@ -1,5 +1,12 @@
 import { read, sameOrigin } from '@/guard'
-import { adminReady, AuthThrottled, login, session, sessionCookie } from '@/server/admin-auth'
+import {
+  adminReady,
+  adminConfigIssues,
+  AuthThrottled,
+  login,
+  session,
+  sessionCookie,
+} from '@/server/admin-auth'
 import { readInbox, updateStatus } from '@/server/firestore'
 import { statuses } from '@/inbox'
 
@@ -42,7 +49,10 @@ export async function DELETE(req: Request) {
   return sameOrigin(req) ? reply(200, { ok: true }, sessionCookie()) : reply(403)
 }
 export async function GET(req: Request) {
-  if (!adminReady) return reply(503)
+  if (!adminReady) {
+    console.warn('[admin-config] Missing or invalid settings', adminConfigIssues.join(', '))
+    return reply(503, { code: adminConfigIssues.includes('SITE_ORIGIN') ? 'SITE_ORIGIN' : 'FIREBASE' })
+  }
   if (req.headers.get('sec-fetch-site') === 'cross-site') return reply(403)
   try {
     const admin = await session(req)

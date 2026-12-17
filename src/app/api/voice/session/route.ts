@@ -1,4 +1,5 @@
 import { read, reject } from '@/guard'
+import { siteOrigin } from '@/server/site-origin'
 import { calls } from '@/calls'
 const base = 'https://api.openai.com/v1/realtime/calls'
 let active = 0
@@ -7,8 +8,8 @@ export async function POST(req: Request) {
   const scene = calls.find((c) => c.id === scenario) || calls[0]
   const sdp = await read(req, 'application/sdp', 32768, 3)
   if (typeof sdp !== 'string') return sdp
-  const { SITE_ORIGIN, VOICE_DEMO_ENABLED, OPENAI_API_KEY, VOICE_MODEL } = process.env
-  if (!SITE_ORIGIN || VOICE_DEMO_ENABLED !== 'true' || !OPENAI_API_KEY || !VOICE_MODEL) return reject(503)
+  const { VOICE_DEMO_ENABLED, OPENAI_API_KEY, VOICE_MODEL } = process.env
+  if (!siteOrigin || VOICE_DEMO_ENABLED !== 'true' || !OPENAI_API_KEY || !VOICE_MODEL) return reject(503)
   if (!sdp.startsWith('v=0') || !sdp.includes('m=audio ') || sdp.includes('m=video ')) return reject(400)
   if (active >= 3) return reject(429)
   active++

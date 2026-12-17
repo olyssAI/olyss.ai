@@ -1,9 +1,16 @@
-import { storageReady } from './firestore'
+import { storageConfigIssues } from './firestore'
+import { siteOrigin } from './site-origin'
 const apiKey = process.env.FIREBASE_WEB_API_KEY?.trim()
 const uid = process.env.FIREBASE_ADMIN_UID?.trim()
 const project = process.env.FIREBASE_PROJECT_ID?.trim()
-export const adminReady = !!(storageReady && apiKey && uid && process.env.SITE_ORIGIN)
-const secure = process.env.SITE_ORIGIN?.startsWith('https://') || process.env.NODE_ENV === 'production'
+export const adminConfigIssues = [
+  !siteOrigin && 'SITE_ORIGIN',
+  ...storageConfigIssues,
+  !apiKey && 'FIREBASE_WEB_API_KEY',
+  !uid && 'FIREBASE_ADMIN_UID',
+].filter(Boolean)
+export const adminReady = adminConfigIssues.length === 0
+const secure = siteOrigin?.startsWith('https://') || process.env.NODE_ENV === 'production'
 export const cookieName = secure ? '__Host-olyss-admin' : 'olyss-admin'
 export function sessionCookie(token = '', seconds = 0) {
   return (

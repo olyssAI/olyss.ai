@@ -1,4 +1,5 @@
 import { createHmac, randomBytes } from 'node:crypto'
+import { siteOrigin } from './server/site-origin'
 const secret = randomBytes(32)
 const hits = new Map<string, number[]>()
 export function reject(status: number) {
@@ -6,12 +7,11 @@ export function reject(status: number) {
 }
 export function sameOrigin(req: Request) {
   const host = req.headers.get('host')
-  const site = process.env.SITE_ORIGIN
-  const origin = site
-    ? new URL(site).origin
-    : host && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)
+  const origin =
+    siteOrigin ??
+    (host && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)
       ? new URL(req.url).protocol + '//' + host
-      : null
+      : null)
   return !!origin && req.headers.get('origin') === origin
 }
 export async function read(req: Request, type: string, max: number, quota: number) {

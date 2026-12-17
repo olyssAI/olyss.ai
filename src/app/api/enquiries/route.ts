@@ -1,4 +1,5 @@
 import { after } from 'next/server'
+import { siteOrigin } from '@/server/site-origin'
 import { saveEnquiry, storageReady, storageRequested } from '@/server/firestore'
 import { read, reject } from '@/guard'
 import { schema, type Enquiry } from '@/enquiry'
@@ -55,7 +56,7 @@ export async function POST(req: Request) {
     input.context = 'vision'
   const result = schema.safeParse(input)
   if (!result.success) return reject(422)
-  if (!process.env.SITE_ORIGIN || (storageRequested && !storageReady)) return reject(503)
+  if (!siteOrigin || (storageRequested && !storageReady)) return reject(503)
   const { id, name, email, company, context, message } = result.data
   if (pending.has(id)) return reject(409)
   pending.add(id)

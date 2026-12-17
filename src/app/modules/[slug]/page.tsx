@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { siteOrigin } from '@/server/site-origin'
 import { modules, limitOf, Query } from '@/model'
 import Demo from '@/demos'
 import Workspace from '@/workspace'
@@ -21,7 +22,7 @@ export default async function Page(props: Props) {
         ? 'unmatched'
         : ''
   const live = !!(
-    process.env.SITE_ORIGIN &&
+    siteOrigin &&
     process.env.VOICE_DEMO_ENABLED === 'true' &&
     process.env.OPENAI_API_KEY &&
     process.env.VOICE_MODEL

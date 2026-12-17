@@ -3,13 +3,14 @@ import './selector.css'
 import './editorial.css'
 import './reading.css'
 import { Shell } from '@/shell'
+import { siteOrigin } from '@/server/site-origin'
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_ORIGIN || 'http://localhost:3000'),
+  metadataBase: new URL(siteOrigin || 'http://localhost:3000'),
   title: { default: 'Olyss — Intelligence. Connected to everything.', template: '%s — Olyss' },
   description:
     'Olyss is an AI engineering company developing computer vision, voice agents, autonomous agents, business automation and physical AI.',
-  robots: { index: !!process.env.SITE_ORIGIN && process.env.NODE_ENV === 'production', follow: true },
+  robots: { index: !!siteOrigin && process.env.NODE_ENV === 'production', follow: true },
   openGraph: { siteName: 'Olyss', type: 'website', images: ['/media/core.webp'] },
 }
 export const viewport = { viewportFit: 'cover' }

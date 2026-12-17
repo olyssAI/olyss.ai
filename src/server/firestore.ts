@@ -13,11 +13,13 @@ export const storageRequested = !!(
   process.env.FIREBASE_ADMIN_UID ||
   process.env.FIREBASE_WEB_API_KEY
 )
-export const storageReady = !!(
-  project &&
-  /^[a-z0-9-]+$/.test(project) &&
-  (process.env.FIREBASE_SERVICE_ACCOUNT_JSON || process.env.GOOGLE_APPLICATION_CREDENTIALS)
-)
+const credentialsPath = process.env.GOOGLE_APPLICATION_CREDENTIALS?.trim()
+const credentialsJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim()
+export const storageConfigIssues = [
+  (!project || !/^[a-z0-9-]+$/.test(project)) && 'FIREBASE_PROJECT_ID',
+  !credentialsJson && !credentialsPath && 'FIREBASE_SERVICE_ACCOUNT_JSON',
+].filter(Boolean)
+export const storageReady = storageConfigIssues.length === 0
 const base =
   'https://firestore.googleapis.com/v1/projects/' +
   project +
@@ -27,9 +29,7 @@ const encode = (data: object) => Buffer.from(JSON.stringify(data)).toString('bas
 let cached: { token: string; until: number } | undefined
 async function serviceToken() {
   if (cached && cached.until > Date.now()) return cached.token
-  const source =
-    process.env.FIREBASE_SERVICE_ACCOUNT_JSON ||
-    (await readFile(process.env.GOOGLE_APPLICATION_CREDENTIALS!, 'utf8'))
+  const source = credentialsJson || (await readFile(credentialsPath!, 'utf8'))
   const key = JSON.parse(source.trim())
   if (
     key.type !== 'service_account' ||

@@ -85,7 +85,13 @@ export default function Dashboard({ signedOut }: { signedOut: boolean }) {
         return
       }
       if (response.status === 503) {
-        clear('The inbox is waiting for Firebase setup.')
+        const error = await response.json().catch(() => null)
+        if (signal.aborted) return
+        clear(
+          error?.code === 'SITE_ORIGIN'
+            ? 'The site address is missing or invalid. Check SITE_ORIGIN in the hosting settings.'
+            : 'Firebase settings are missing or invalid. Check the server logs for [admin-config].',
+        )
         setMode('offline')
         return
       }
