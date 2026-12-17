@@ -24,11 +24,11 @@ async function request(method: string, signal: AbortSignal, body?: object, curso
   })
 }
 
-export default function Dashboard() {
+export default function Dashboard({ signedOut }: { signedOut: boolean }) {
   const [page, setPage] = useState<InboxPage | null>(null)
   const [history, setHistory] = useState([''])
   const [selected, setSelected] = useState('')
-  const [busy, setBusy] = useState(true)
+  const [busy, setBusy] = useState(!signedOut)
   const [mode, setMode] = useState<'login' | 'offline' | 'retry'>('login')
   const [notice, setNotice] = useState('')
   const channel = useRef<BroadcastChannel | null>(null)
@@ -131,7 +131,8 @@ export default function Dashboard() {
     }
   }
   useEffect(() => {
-    void run('load')
+    // Only a session lookup can restore access. A fresh visit has no cookie to verify.
+    if (!signedOut) void run('load')
     function restore(event: PageTransitionEvent) {
       if (event.persisted) {
         clear()
@@ -157,7 +158,7 @@ export default function Dashboard() {
       window.removeEventListener('pageshow', restore)
       window.removeEventListener('pagehide', hide)
     }
-  }, [])
+  }, [signedOut])
   const expiry = page?.expiresAt
   useEffect(() => {
     if (!expiry) return

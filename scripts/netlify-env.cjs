@@ -25,7 +25,6 @@ function prepare() {
   // newline escapes intact until JSON.parse runs in the Netlify function.
   const { type, project_id, client_email, private_key_id, private_key } = key
   const settings = {
-    SITE_ORIGIN: 'https://olyss.netlify.app',
     FIREBASE_PROJECT_ID: local.FIREBASE_PROJECT_ID,
     FIREBASE_WEB_API_KEY: local.FIREBASE_WEB_API_KEY,
     FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({
@@ -43,6 +42,7 @@ function prepare() {
   const payload = lines.join('\n')
   const parsed = parseEnv(payload)
   if (
+    'SITE_ORIGIN' in parsed ||
     'FIREBASE_ADMIN_UID' in parsed ||
     Object.keys(settings).some((name) => parsed[name] !== settings[name])
   )
@@ -61,7 +61,7 @@ function main() {
   }
   if (process.argv[2] !== '--copy') {
     console.log(
-      'Four settings validated for https://olyss.netlify.app. Manage FIREBASE_ADMIN_UID directly in Netlify. Use --copy for the Windows clipboard.',
+      'Three Firebase settings validated. Manage SITE_ORIGIN and FIREBASE_ADMIN_UID directly in Netlify. Use --copy for the Windows clipboard.',
     )
     return
   }

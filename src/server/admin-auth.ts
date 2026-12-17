@@ -4,7 +4,7 @@ const uid = process.env.FIREBASE_ADMIN_UID?.trim()
 const project = process.env.FIREBASE_PROJECT_ID?.trim()
 export const adminReady = !!(storageReady && apiKey && uid && process.env.SITE_ORIGIN)
 const secure = process.env.SITE_ORIGIN?.startsWith('https://') || process.env.NODE_ENV === 'production'
-const cookieName = secure ? '__Host-olyss-admin' : 'olyss-admin'
+export const cookieName = secure ? '__Host-olyss-admin' : 'olyss-admin'
 export function sessionCookie(token = '', seconds = 0) {
   return (
     cookieName +
