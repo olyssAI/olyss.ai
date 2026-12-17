@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.next-dev/
+.cache/
+.env*
+!.env.example
+.secrets/
+*firebase-adminsdk*.json
+firebase-admin.json
+service-account*.json
+qa/_*/
+*.tsbuildinfo
+*.log
+next-env.d.ts

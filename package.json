@@ -1,0 +1,33 @@
+{
+  "name": "olyss",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "test": "node --experimental-strip-types --test tests/model.test.mjs tests/adapters.test.cjs tests/simulations.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:scenarios": "node tests/scenarios.mjs",
+    "test:admin": "node tests/admin.mjs",
+    "test:catalogue": "node tests/catalogue.mjs",
+    "test:captures": "node tests/captures.mjs",
+    "test:sizes": "node tests/browser.mjs --sizes"
+  },
+  "dependencies": {
+    "next": "15.5.29",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "motion": "12.43.0",
+    "lucide-react": "0.546.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.64.1"
+  }
+}

@@ -1,0 +1,248 @@
+body:has(.admin) {
+  padding-bottom: 0;
+}
+.admin {
+  --pad: clamp(18px, 4vw, 72px);
+  font-size: clamp(16px, 1.18rem, 21px);
+  line-height: 1.45;
+  min-height: 100dvh;
+  overflow-wrap: anywhere;
+  background: var(--ice);
+}
+.admin-top,
+.admin-line,
+.admin-email,
+.admin-top button,
+.admin-back {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.admin-line {
+  justify-content: space-between;
+}
+.admin-top {
+  height: max(68px, var(--header));
+  background: white;
+  padding-inline: var(--pad);
+  border-bottom: var(--rule);
+}
+.admin-top span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.91em;
+}
+.admin-top button {
+  font-weight: 700;
+  gap: 8px;
+}
+.admin .mono,
+.admin time {
+  font-size: max(13px, 0.8em);
+  letter-spacing: 0.03em;
+}
+.admin-gate {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - max(68px, var(--header)));
+  padding: 32px 16px;
+}
+.admin-login,
+.admin-grid {
+  border: var(--rule);
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 12px 45px #16366909;
+}
+.admin-login {
+  width: min(100%, 29em);
+  padding: clamp(24px, 4vw, 54px);
+}
+.admin h1 {
+  font-size: clamp(34px, 4.3vw, 74px);
+}
+.admin-login h1 {
+  margin: 18px 0 10px;
+  font-size: clamp(32px, 3.3vw, 52px);
+}
+.admin-login p {
+  margin-bottom: 2em;
+}
+.admin-login label {
+  display: block;
+  margin-top: 1.2em;
+  font-weight: 700;
+}
+.admin-login input {
+  display: block;
+  width: 100%;
+  border: var(--rule);
+  border-radius: 4px;
+  font-weight: 400;
+  padding: 12px;
+  margin-top: 6px;
+  background: var(--ice);
+}
+.admin [role='status'] {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.admin [role='status']:not(:empty) {
+  margin-top: 14px;
+}
+.admin .btn {
+  font-size: 1em;
+  min-height: 46px;
+}
+.admin-login .btn {
+  width: 100%;
+  margin-top: 1.6em;
+  min-height: 52px;
+}
+.admin-work {
+  max-width: 1500px;
+  margin: auto;
+  padding: var(--pad);
+}
+.admin-grid {
+  margin-top: 2em;
+  display: grid;
+  grid-template-columns: minmax(320px, 36%) 1fr;
+  overflow: hidden;
+}
+.admin-list {
+  border-right: var(--rule);
+}
+.admin-list > .admin-line {
+  padding: 0.45em 0.65em 0.45em 1.5em;
+  color: var(--muted);
+}
+.admin-rows {
+  max-height: max(380px, 60dvh);
+  overflow-y: auto;
+}
+.admin-rows button,
+.admin-rows p {
+  width: 100%;
+  display: grid;
+  gap: 5px;
+  padding: 1.1em 1.25em;
+  border-top: var(--rule);
+  text-align: left;
+}
+.admin-rows button:focus-visible {
+  outline-offset: -4px;
+}
+.admin-rows button:hover {
+  background: var(--ice);
+}
+.admin-rows button[aria-current='true'] {
+  background: var(--pale);
+  box-shadow: inset 3px 0 var(--blue);
+}
+.admin time {
+  display: block;
+  color: var(--muted);
+}
+.admin-badge {
+  font-size: 0.75em;
+  white-space: nowrap;
+  border-radius: 3px;
+  background: var(--ice);
+  padding: 3px 8px;
+  color: var(--muted);
+}
+.admin-badge[data-status='New'] {
+  background: var(--lime);
+  color: var(--ink);
+}
+.admin-badge[data-status='In progress'] {
+  background: var(--blue);
+  color: white;
+}
+.admin-detail {
+  min-width: 0;
+  padding: clamp(22px, 4vw, 68px);
+}
+.admin-back {
+  display: none;
+}
+.admin h2 {
+  font-size: clamp(30px, 3vw, 54px);
+  margin: 12px 0 6px;
+}
+.admin h2:focus {
+  outline: none;
+}
+.admin-email {
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.admin-email button {
+  color: var(--blue);
+}
+.admin-email [role='status']:not(:empty) {
+  margin: 0;
+}
+.admin-message {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  border-block: var(--rule);
+  margin: 1.6em 0;
+  padding: 1.6em 0;
+}
+.admin-status {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  gap: 6px;
+}
+.admin-status button {
+  padding: 6px 0.9em;
+  border: var(--rule);
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.admin-status button {
+  transition: none;
+}
+.admin-status button[aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+@media (max-width: 800px) {
+  .admin-top span:not(.mono) {
+    display: none;
+  }
+  .admin-top button {
+    margin-left: auto;
+  }
+  .admin-grid {
+    display: block;
+    margin-top: 20px;
+  }
+  .admin-list {
+    border: none;
+  }
+  .admin-rows {
+    max-height: 65dvh;
+  }
+  .admin-grid[data-open='true'] .admin-list,
+  .admin-grid[data-open='false'] .admin-detail {
+    display: none;
+  }
+  .admin-back {
+    display: flex;
+    margin: 0 0 18px;
+    color: var(--muted);
+  }
+  .admin-status button {
+    flex: auto;
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+  .admin-work .btn {
+    font-size: 14px;
+  }
+}

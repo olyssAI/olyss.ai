@@ -1,0 +1,948 @@
+.voice.intelligence .tools .btn {
+  order: -1;
+}
+@media (max-width: 767px) {
+  .voice.intelligence .tools .scenario {
+    order: -2;
+  }
+}
+.intelligence .tools {
+  display: flex;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+}
+.intelligence .intro > p {
+  font-size: 1.65rem;
+  letter-spacing: -0.01em;
+}
+.intelligence .tools .btn {
+  font-size: 1.32rem;
+}
+.intelligence .secondary {
+  font-size: 1.25rem;
+}
+.intelligence .event {
+  min-height: 7.2rem;
+  padding: 0.85rem 0;
+  font-size: max(13px, 0.94rem);
+}
+.intelligence .event b {
+  font-size: 1.1rem;
+}
+.intelligence .event i {
+  flex: none;
+}
+.intelligence .log {
+  padding-inline: 1.15rem;
+}
+.intelligence .stage {
+  margin-bottom: 0.25rem;
+}
+.intelligence .switch {
+  font-size: 1.05rem;
+  gap: 0.65rem;
+}
+.moreDemos,
+.line,
+.journey,
+.taskProgress,
+.flowBar,
+.eyebrow,
+.node > div,
+.segments,
+.facts div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.moreDemos {
+  flex-wrap: wrap;
+  border-top: var(--rule);
+  padding: 1.5rem var(--g);
+  font-size: 1.06rem;
+  gap: 1rem 2rem;
+  color: var(--muted);
+}
+.scope {
+  padding: 1.5rem var(--g);
+  border-top: var(--rule);
+  margin-bottom: 1rem;
+}
+.scope summary {
+  font-weight: 700;
+  cursor: pointer;
+  font-size: max(1.25rem, 17px);
+}
+.scope p {
+  max-width: 60ch;
+  color: var(--muted);
+  margin: 1rem 0;
+  font-size: max(1.15rem, 16px);
+}
+.moreDemos a,
+.textAction,
+.analysisGrid summary {
+  color: var(--blue);
+  cursor: pointer;
+}
+.textAction,
+.analysisGrid summary {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 0.75rem;
+}
+.moreDemos a:hover,
+.textAction:hover {
+  text-decoration: underline;
+}
+.eyebrow {
+  font:
+    max(0.9rem, 12px)/1.35 Mono,
+    monospace;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--blue);
+  justify-content: space-between;
+}
+.eyebrow strong {
+  color: var(--ink);
+}
+.segments {
+  gap: 1.5rem;
+  border-bottom: var(--rule);
+  flex-wrap: wrap;
+  font-size: max(1.05rem, 14px);
+}
+.segments button {
+  position: relative;
+  letter-spacing: -0.015em;
+  color: #4c5567;
+  white-space: nowrap;
+}
+.segments button[aria-pressed='true'],
+.segments button:hover {
+  color: var(--blue);
+}
+.segments button[aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  background: var(--blue);
+  height: 3px;
+}
+.visionSpace {
+  padding: 0 1.45rem 0 2.875rem;
+}
+.visionSpace > .segments {
+  justify-content: space-between;
+  gap: 0 0.9rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+.liveGrid,
+.analysisGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 1.65rem;
+}
+.liveGrid {
+  min-height: 24rem;
+}
+.cameraView {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.625rem;
+  color: white;
+  background: #e4ebf6;
+  min-height: 100%;
+  isolation: isolate;
+}
+.cameraView img,
+.heat img,
+.scan img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wide .cameraView {
+  aspect-ratio: 1.5;
+  margin: auto;
+  max-height: 74vh;
+  min-height: 0;
+}
+.cameraHud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 1.25rem 2rem;
+  background: linear-gradient(#0409149e, transparent);
+  font:
+    1rem Mono,
+    monospace;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-shadow: 0 1px 4px #111;
+}
+.cameraView .player {
+  background: linear-gradient(transparent, #070c17bb);
+}
+.cameraView input,
+.taskProgress input,
+.robot input {
+  min-width: 0;
+}
+.target,
+.scan b {
+  position: absolute;
+  top: 13%;
+  left: 40%;
+  width: 19%;
+  height: 70%;
+  border: 2px solid #639bff;
+  box-shadow:
+    0 0 0 1px #0d47ff,
+    inset 0 0 35px #164bff44;
+  animation: target 0.48s var(--ease);
+}
+.target:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, #b9f641ab) top/100% 5% no-repeat;
+  animation: sweep 2s ease-in-out infinite alternate;
+}
+@keyframes sweep {
+  to {
+    background-position: bottom;
+  }
+}
+@keyframes target {
+  from {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+.arrival .target {
+  top: 20%;
+  left: 45%;
+  height: 53%;
+  width: 13%;
+}
+.floor .target {
+  top: 15%;
+  left: 30%;
+  height: 50%;
+  width: 36%;
+}
+.cameraView:not(.floor, .arrival, .order) .target {
+  left: 34%;
+  top: 31%;
+  width: 32%;
+  height: 34%;
+}
+.quality .target,
+.scan b {
+  left: 48%;
+  top: 32%;
+  width: 14%;
+  height: 15%;
+}
+.target b,
+.scan b {
+  font:
+    max(0.87rem, 12px) Mono,
+    monospace;
+  white-space: nowrap;
+  color: white;
+  background: var(--blue);
+  padding: 0.25rem 0.5rem;
+}
+.target b {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  transform: translateY(-100%);
+}
+.visionSpace h2 {
+  font-size: 2rem;
+  letter-spacing: -0.045em;
+  margin: 0.5rem 0;
+}
+.visionSpace p:not(.source) {
+  font-size: 1.15rem;
+  line-height: 1.42;
+  color: #3c4659;
+}
+.readout {
+  padding: 0.8rem 0;
+  font-size: 1.1rem;
+}
+.facts {
+  margin: 0.7rem 0 0;
+}
+.facts div {
+  justify-content: space-between;
+  border-top: var(--rule);
+  padding: 0.47rem 0;
+  font-size: max(1rem, 13px);
+  animation: enter 0.3s var(--ease);
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  text-align: right;
+  font-weight: bold;
+  margin: 0;
+}
+.journey,
+.line {
+  justify-content: space-between;
+}
+.journey {
+  margin-top: 0.6rem;
+  background: var(--ice);
+  border-radius: 0.55rem;
+  border: var(--rule);
+  padding: 0 1rem;
+}
+.journey .segments,
+.line .segments,
+.flowBar .segments {
+  border: none;
+}
+.source {
+  font-size: max(0.9rem, 13px);
+  color: var(--muted);
+  margin: 0.6rem 0;
+  line-height: 1.4;
+}
+.analysisGrid {
+  padding: 1.1rem 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+.analysisGrid > div + div {
+  border-left: var(--rule);
+  padding-left: 2.4rem;
+}
+.analysisGrid .segments,
+.analysisGrid .switch {
+  margin: 1rem 0;
+}
+.analysisGrid .btn,
+.flowBar .btn {
+  font-size: 1.1rem;
+  min-height: 44px;
+}
+.analytics {
+  min-height: 26rem;
+}
+.analytics h2 {
+  font-size: 2.5rem;
+}
+.series {
+  margin-top: 1rem;
+}
+.series .eyebrow {
+  font-size: max(0.8rem, 12px);
+}
+.series b,
+.visionSpace h2 b {
+  display: inline-block;
+}
+.bars {
+  height: 11rem;
+  display: flex;
+  align-items: stretch;
+  background: repeating-linear-gradient(0deg, #e3eaf4 0 1px, transparent 1px 25%);
+}
+.bars button {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.5rem;
+  font:
+    max(0.85rem, 11px) Mono,
+    monospace;
+  color: var(--muted);
+}
+.bars button span {
+  width: 66%;
+  transform-origin: bottom;
+  background: #9eb8ff;
+  border-radius: 3px 3px 0 0;
+}
+.bars button:hover span,
+.bars button[aria-pressed='true'] span {
+  background: var(--blue);
+}
+.heat {
+  aspect-ratio: 1.8;
+  position: relative;
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+.heat button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: radial-gradient(#ff7513de 4%, #cfff38ae 27%, #164bff91 48%, transparent 70%);
+}
+.heat button span {
+  padding: 0.2rem 0.4rem;
+  background: white;
+  font: bold 1rem Mono;
+}
+.heat button[aria-pressed='true'] span {
+  color: white;
+  background: var(--blue);
+}
+.brief > div {
+  padding: 1.1rem 0;
+  border-top: var(--rule);
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 1rem;
+}
+.agentMap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 33% 21% 32%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 3%;
+  min-height: 29.4rem;
+}
+.agentMap .cube {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
+}
+.conversation,
+.execution,
+.node {
+  border: 1px solid #c9d2df;
+  border-radius: 0.75rem;
+  background: white;
+  box-shadow: 0 5px 14px #1329560c;
+  position: relative;
+  padding: 1.25rem;
+}
+.conversation p,
+.execution > div + div {
+  margin-top: 0.9rem;
+  border-top: var(--rule);
+  padding-top: 0.8rem;
+  font-size: 1.15rem;
+  line-height: 1.32;
+}
+.execution > div + div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.22rem 0.6rem;
+  align-items: center;
+}
+.execution span {
+  grid-column: 2;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.execution svg,
+.node.done svg {
+  stroke: var(--blue);
+}
+.intelligence .signal {
+  animation-iteration-count: infinite;
+}
+.taskProgress,
+.flowBar {
+  padding: 0.45rem 2.875rem;
+  font-size: 1.18rem;
+  min-height: 3.6rem;
+}
+.taskProgress {
+  border-top: var(--rule);
+}
+.taskProgress b {
+  white-space: nowrap;
+}
+.taskProgress .mono,
+.flowBar .mono {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.pipeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 25%);
+  justify-content: space-between;
+  padding: 0 2%;
+  align-items: center;
+  min-height: 27rem;
+  grid-template-rows: repeat(2, 1fr);
+}
+.node:nth-of-type(4) {
+  grid-column: 3;
+  grid-row: 2;
+}
+.node:nth-of-type(5) {
+  grid-column: 2;
+  grid-row: 2;
+}
+.node:nth-of-type(6) {
+  grid-column: 1;
+  grid-row: 2;
+}
+.node {
+  padding: 0.9rem 1rem;
+  transition: border-color 0.2s;
+  min-height: 9.2rem;
+  display: grid;
+  align-content: center;
+}
+.node > div {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.node .switch {
+  width: 100%;
+  flex-direction: row-reverse;
+  text-align: left;
+  justify-content: space-between;
+  font-size: 1.14rem;
+}
+.node .switch span {
+  flex: none;
+  font-size: 0.85rem;
+}
+.node p {
+  font-size: 1rem;
+  color: var(--muted);
+}
+.node p svg {
+  margin-right: 0.35rem;
+}
+.node.running {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px var(--pale);
+}
+.node.skipped {
+  border-style: dashed;
+  background: #f8fafc;
+}
+.node.skipped .eyebrow,
+.node.skipped p {
+  color: #586277;
+}
+.flowBar .segments {
+  margin-left: auto;
+}
+.flowBar > svg {
+  color: var(--blue);
+}
+.meter {
+  flex: 1;
+  height: 0.45rem;
+  background: #dce5f7;
+  overflow: hidden;
+  border-radius: 4px;
+  margin: 1rem 0;
+}
+.meter div {
+  height: 100%;
+  background: var(--blue);
+  transform-origin: left;
+}
+.annotation {
+  position: absolute;
+  left: 1.5rem;
+  top: 1rem;
+  background: #fffffff2;
+  border-left: 3px solid var(--blue);
+  color: #183262;
+  padding: 0.45rem 0.8rem;
+  font:
+    max(0.95rem, 12px) Mono,
+    monospace;
+}
+.robotMedia > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.robotMedia .zoom {
+  opacity: 1;
+  background: #ffffffc4;
+  border-radius: 6px;
+}
+.scan {
+  height: 100%;
+  position: relative;
+}
+.scan img {
+  object-position: 50% 43%;
+}
+.scan span {
+  position: absolute;
+  width: 3px;
+  background: var(--lime);
+  box-shadow: 0 0 14px 3px #caff49ab;
+  top: 0;
+  bottom: 0;
+}
+.scan b {
+  background: #164bff44;
+  top: 29%;
+  height: 21%;
+}
+.scan strong {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: var(--blue);
+  height: 6px;
+}
+.intelligence .robot .controls {
+  gap: 1.25rem;
+}
+.intelligence .robot input {
+  margin-right: 0;
+}
+.responses button[aria-pressed='true'] {
+  color: var(--blue);
+  background: var(--pale);
+}
+.intelligence .transcript p {
+  line-height: 1.4;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .intelligence .stage {
+    min-height: 0;
+  }
+  .visionSpace,
+  .intelligence .robot {
+    padding-inline: var(--g);
+  }
+  .agentMap {
+    min-height: 32rem;
+  }
+  .liveGrid {
+    min-height: 28rem;
+  }
+  .intelligence .scenario .choiceTrigger {
+    font-size: 16px;
+  }
+}
+@media (max-width: 767px) {
+  .visionSpace > .segments {
+    display: none;
+  }
+  .visionSpace > .phone .scenario {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  .visionSpace > .phone .choiceTrigger {
+    border: none;
+    border-bottom: var(--rule);
+    border-radius: 0;
+    color: var(--blue);
+    padding-left: 0;
+  }
+  .cameraView .player {
+    position: absolute;
+    color: white;
+    border: 0;
+    margin: 0;
+    border-radius: 0;
+  }
+  .cameraView .player input {
+    --track: white;
+    background: linear-gradient(to right, white var(--pct), #ffffff80 var(--pct)) no-repeat center/100%
+      4px;
+  }
+  .robot .controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+  }
+  .robot .controls input {
+    grid-column: span 2;
+    width: 100%;
+  }
+  .voice.intelligence .tools .btn {
+    order: -1;
+  }
+  @media (max-width: 767px) {
+    .voice.intelligence .tools .scenario {
+      order: -2;
+    }
+  }
+  .intelligence .tools {
+    gap: 6px 14px;
+    margin-top: 14px;
+  }
+  .intelligence .tools .scenario {
+    order: -1;
+    width: 100%;
+  }
+  .intelligence .tools .btn {
+    min-width: 0;
+    min-height: 44px;
+    font-size: 16px;
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .intelligence .secondary,
+  .intelligence .switch {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .intelligence .intro > p {
+    font-size: 18px;
+  }
+  .intelligence .intro {
+    padding-bottom: 10px;
+  }
+  .intelligence .intro .eyebrow {
+    font-size: 11px;
+  }
+  .intelligence .latest {
+    gap: 12px;
+    font-size: 15px;
+    text-align: left;
+    padding-block: 10px;
+  }
+  .intelligence .latest time {
+    font-size: 13px;
+  }
+  .visionSpace {
+    padding: 0 var(--g);
+  }
+  .visionSpace > .segments,
+  .journey .segments,
+  .analytics > .segments {
+    gap: 0 12px;
+    justify-content: flex-start;
+  }
+  .visionSpace > .segments button {
+    font-size: 14px;
+  }
+  .liveGrid,
+  .analysisGrid,
+  .brief > div {
+    grid-template-columns: 100%;
+    gap: 10px;
+  }
+  .liveGrid {
+    min-height: 0;
+  }
+  .cameraView {
+    aspect-ratio: 1.43;
+    min-height: 0;
+  }
+  .cameraHud {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .cameraView .player {
+    gap: 7px;
+    padding: 3px 6px;
+    font-size: 13px;
+  }
+  .cameraView .player input {
+    margin: 0;
+  }
+  .cameraView .target b {
+    font-size: 10px;
+    padding: 3px;
+  }
+  .cameraView.order .target {
+    top: 24%;
+    height: 53%;
+  }
+  .cameraView.arrival .target {
+    top: 29%;
+    height: 41%;
+  }
+  .visionSpace h2,
+  .analytics h2 {
+    font-size: 25px;
+  }
+  .visionSpace p:not(.source),
+  .facts div,
+  .textAction,
+  .analysisGrid summary {
+    font-size: 16px;
+  }
+  .journey,
+  .line {
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+  .readout {
+    padding: 6px 0;
+  }
+  .journey .segments {
+    border-bottom: var(--rule);
+  }
+  .segments,
+  .line .segments {
+    font-size: 14px;
+    gap: 0 15px;
+  }
+  .analysisGrid > div + div {
+    border-left: 0;
+    border-top: var(--rule);
+    padding: 16px 0 0;
+  }
+  .analysisGrid {
+    gap: 16px;
+  }
+  .analytics {
+    min-height: 0;
+  }
+  .eyebrow,
+  .series .eyebrow {
+    font-size: 12px;
+  }
+  .bars button {
+    font-size: 11px;
+  }
+  .bars button:only-child {
+    width: 100%;
+  }
+  .agentMap {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px var(--g);
+  }
+  .agentMap .cube {
+    width: 150px;
+    margin: auto;
+    font-size: 16px;
+  }
+  .agentMap:before,
+  .pipeline:before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 5%;
+    bottom: 5%;
+    border-left: 2px dashed var(--blue);
+  }
+  .agentMap .cube {
+    background: white;
+    mix-blend-mode: normal;
+  }
+  .conversation,
+  .execution {
+    padding: 16px;
+  }
+  .conversation p,
+  .execution > div + div {
+    font-size: 16px;
+  }
+  .taskProgress,
+  .flowBar {
+    padding: 10px var(--g);
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    font-size: 16px;
+  }
+  .taskProgress b {
+    white-space: normal;
+    flex: 1 1 100%;
+  }
+  .taskProgress input {
+    flex: 1;
+  }
+  .pipeline {
+    grid-template-columns: 1fr;
+    padding: 16px var(--g);
+    gap: 20px;
+  }
+  .pipeline .node {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 0;
+    padding: 10px 14px;
+  }
+  .node > div {
+    align-items: center;
+    flex-direction: row;
+    gap: 12px;
+  }
+  .node p {
+    font-size: 14px;
+    margin-left: 27px;
+  }
+  .flowBar .segments {
+    margin: 0;
+    width: 100%;
+    gap: 12px;
+  }
+  .moreDemos {
+    font-size: 15px;
+    gap: 14px;
+  }
+  .robot .controls {
+    flex-wrap: wrap;
+  }
+  .intelligence .robot .controls,
+  .wide .robot .controls {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .robot .controls button[aria-pressed] {
+    flex: 1 1 auto;
+    font-size: 12px;
+  }
+  .robot .controls button[aria-pressed]:before {
+    display: none;
+  }
+  .robot .controls .tag {
+    font-size: 11px;
+  }
+  .robot .controls input {
+    flex: 1 1 38%;
+    margin: 0;
+  }
+  .annotation {
+    font-size: 10px;
+    top: 5px;
+    left: 5px;
+    padding: 4px;
+  }
+  .robotMedia > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .robotMedia .zoom {
+    right: 0;
+    top: 0;
+    font-size: 16px;
+  }
+  .intelligence .audio {
+    font-size: 17px;
+  }
+  .intelligence .transcript p {
+    font-size: 13px;
+  }
+  .intelligence .transport input {
+    min-width: 0;
+  }
+}

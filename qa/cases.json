@@ -1,0 +1,589 @@
+{
+  "schema": 1,
+  "sha256": {
+    "references/review/Olyss-Homepage.pdf": "8521ded0b989f0a68f2e09838cea46813c17d2adf43137651818ed33773ee607",
+    "references/review/Olyss-Intelligence-OS-Design.pdf": "9158e3dfab4465c051405fa6018d526cee7008cd79a4b48b810a463b7a44a161",
+    "references/screens/01-Opening-sequence.png": "e83156b4fa7632bf3a043ca5e8fa5873093dece43812f821e52f0323d5784a81",
+    "references/screens/02-Homepage.png": "b86d004be123a8e1c4c6dc463db63965ae2c489b766e6d8699e3c2fe6487256b",
+    "references/screens/03-Module-launcher.png": "5134431bc298e0df84550faae61cb8ce8241358d36694e01b8b80ca7988d5e09",
+    "references/screens/04-Computer-vision.png": "305e494e6988b6c747c14891aafb205ce66112fbf79b1d2f3fae85d9d1594a89",
+    "references/screens/05-Autonomous-agents.png": "eecf0d09550a768549b69ec7d5910628e1c2e8d2a07215cfb9f05f0071044986",
+    "references/screens/06-Business-automation.png": "bd055dd6eb3acb2a9fef85976ffe6d291b25b58a9b6265ac5710000adf844354",
+    "references/screens/07-Voice-intelligence.png": "aad5330eda2cf4ff9bbf1a69f6786666f8298856c1986a6c2a9d286d360a840e",
+    "references/screens/08-Physical-AI.png": "354ed3b5444b245f7bf43008bf545d97b8d4a96fd62ac54a37515ad90601e864",
+    "references/screens/09-Industry-use-cases.png": "28531d9b57579c745e94ac21b03e3d0afd4d23417c30bbe35f1b128a90ca2483",
+    "references/screens/10-Product-catalogue.png": "de56fa048895059f09f580835f1b3c3c75aafa0bcae793258f980087be421a7b",
+    "references/screens/11-Olyss-Counter.png": "7e0a4541236de1b0c9b378460c11294ca3fb20773e1f5f67a3e29d2639acebe0",
+    "references/screens/12-Olyss-Reception.png": "17ab4b71c2413e969dca4736b68df8dd56b4bd84c20a20ca65302ee2e46d0b05",
+    "references/screens/13-Olyss-Dispatch.png": "cf4f2748ae9b13f51345e18ea7ed715ee37405b0f4e728909145a67780cd6171",
+    "references/screens/14-Studio-and-footer.png": "5d8764021def654a8507ebef3ca1cd8d5d267cad569ac058eb01966ee6692c77",
+    "references/screens/15-Project-enquiry.png": "7eb16cbf99587fed7438003ccdff859285caebc81077adfea3b755b8c6b08683",
+    "references/screens/16-Mobile-experience.png": "e9ee9276294d3871fdd4b7a10120c69c0c7b86ff744f298edd26b9e3d853c2b4"
+  },
+  "cases": [
+    {
+      "id": "01-intro",
+      "url": "/",
+      "frame": "Hold the ready state immediately before the exit transition.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "01-Opening-sequence.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "OLYSS INTELLIGENCE SYSTEM",
+        "System ready.",
+        "Skip intro"
+      ],
+      "landmarks": {
+        "boot-panel": [
+          380,
+          118,
+          776,
+          793
+        ]
+      }
+    },
+    {
+      "id": "02-home",
+      "url": "/",
+      "frame": "Dismiss intro. Show the populated overview and no active playback.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "02-Homepage.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "Intelligence.",
+        "Connected to everything.",
+        "Run demo",
+        "Activity log"
+      ],
+      "landmarks": {
+        "header": [
+          0,
+          0,
+          1536,
+          75
+        ],
+        "run-demo": [
+          46,
+          349,
+          214,
+          54
+        ],
+        "home-camera": [
+          24,
+          554,
+          340,
+          279
+        ],
+        "home-core": [
+          515,
+          523,
+          330,
+          363
+        ],
+        "home-log": [
+          1266,
+          432,
+          270,
+          500
+        ],
+        "dock": [
+          0,
+          932,
+          1536,
+          92
+        ]
+      }
+    },
+    {
+      "id": "03-launcher",
+      "url": "/modules",
+      "frame": "Select Vision as the preview.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "03-Module-launcher.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "Explore modules",
+        "Open Vision",
+        "Is order #042 ready?"
+      ],
+      "landmarks": {
+        "launcher-media": [
+          873,
+          431,
+          614,
+          286
+        ]
+      }
+    },
+    {
+      "id": "04-vision",
+      "url": "/modules/vision",
+      "frame": "Café. Pause the 12-second clip at 8 s with a detection and all three events.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "04-Computer-vision.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "Computer vision.",
+        "Replay detection",
+        "Open Agents"
+      ],
+      "landmarks": {
+        "vision-media": [
+          28,
+          366,
+          1167,
+          501
+        ],
+        "dock": [
+          0,
+          932,
+          1536,
+          92
+        ]
+      }
+    },
+    {
+      "id": "05-agents",
+      "url": "/modules/agents",
+      "frame": "Successful ticket match, finished.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "05-Autonomous-agents.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "Autonomous agents.",
+        "Open Automation",
+        "Match verified"
+      ],
+      "landmarks": {
+        "dock": [
+          0,
+          932,
+          1536,
+          92
+        ]
+      }
+    },
+    {
+      "id": "06-automation",
+      "url": "/modules/automation",
+      "frame": "Completed. Both toggles on.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "06-Business-automation.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "Business automation.",
+        "Run workflow",
+        "Customer message",
+        "Update status"
+      ],
+      "landmarks": {
+        "dock": [
+          0,
+          932,
+          1536,
+          92
+        ]
+      }
+    },
+    {
+      "id": "07-voice",
+      "url": "/modules/voice",
+      "frame": "Sample paused at 8 s. Transcript displayed. No microphone.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "07-Voice-intelligence.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "Voice intelligence.",
+        "Play sample",
+        "Start voice demo",
+        "Times found"
+      ],
+      "landmarks": {
+        "dock": [
+          0,
+          932,
+          1536,
+          92
+        ]
+      }
+    },
+    {
+      "id": "08-physical",
+      "url": "/modules/physical-ai",
+      "frame": "Detect pose, pre-grasp, planned path visible.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "08-Physical-AI.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "Physical AI.",
+        "Run simulation",
+        "Path planned"
+      ],
+      "landmarks": {
+        "dock": [
+          0,
+          932,
+          1536,
+          92
+        ]
+      }
+    },
+    {
+      "id": "09-retail",
+      "url": "/?industry=retail#use-cases",
+      "frame": "Place section top directly beneath sticky header. Five in queue. Alert threshold five.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "09-Industry-use-cases.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "Where would you use it?",
+        "Manager alert simulated",
+        "Try this workflow"
+      ],
+      "landmarks": {
+        "retail-media": [
+          40,
+          337,
+          879,
+          527
+        ]
+      }
+    },
+    {
+      "id": "10-catalogue",
+      "url": "/products",
+      "frame": "All selected. Three concepts. Vision is the last active module.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "10-Product-catalogue.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "Products.",
+        "Olyss Counter",
+        "Olyss Reception",
+        "Olyss Dispatch"
+      ],
+      "landmarks": {
+        "catalogue-first-image": [
+          48,
+          425,
+          549,
+          148
+        ]
+      }
+    },
+    {
+      "id": "11-counter",
+      "url": "/products/counter",
+      "frame": "Concept detail with initial example.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "11-Olyss-Counter.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "Olyss Counter.",
+        "Open café demo",
+        "Discuss this idea",
+        "When staff step in"
+      ],
+      "landmarks": {
+        "concept-media": [
+          734,
+          352,
+          753,
+          223
+        ],
+        "concept-notes": [
+          0,
+          800,
+          1536,
+          224
+        ]
+      }
+    },
+    {
+      "id": "12-reception",
+      "url": "/products/reception",
+      "frame": "Concept detail with initial example.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "12-Olyss-Reception.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "Olyss Reception.",
+        "Open call demo",
+        "Discuss this idea",
+        "When staff step in"
+      ],
+      "landmarks": {
+        "concept-media": [
+          734,
+          352,
+          753,
+          223
+        ],
+        "concept-notes": [
+          0,
+          800,
+          1536,
+          224
+        ]
+      }
+    },
+    {
+      "id": "13-dispatch",
+      "url": "/products/dispatch",
+      "frame": "Concept detail with initial example.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "13-Olyss-Dispatch.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "Olyss Dispatch.",
+        "Open sorting demo",
+        "Discuss this idea",
+        "When staff step in"
+      ],
+      "landmarks": {
+        "concept-media": [
+          734,
+          352,
+          753,
+          223
+        ],
+        "concept-notes": [
+          0,
+          800,
+          1536,
+          224
+        ]
+      }
+    },
+    {
+      "id": "14-studio",
+      "url": "/#about",
+      "frame": "Align About beneath sticky header. Closing band and footer in frame.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "14-Studio-and-footer.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "How we work.",
+        "Walk us through a task",
+        "Which task would you start with?"
+      ],
+      "landmarks": {
+        "closing-band": [
+          0,
+          643,
+          1536,
+          205
+        ]
+      }
+    },
+    {
+      "id": "15-contact",
+      "url": "/contact?context=cafe-pickup",
+      "frame": "Blank fields. Café context selected.",
+      "viewport": [
+        1536,
+        1024
+      ],
+      "reference": "15-Project-enquiry.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "text": [
+        "What should",
+        "we build?",
+        "Café pickup demo",
+        "Send enquiry"
+      ],
+      "landmarks": {
+        "send-enquiry": [
+          832,
+          851,
+          246,
+          58
+        ]
+      }
+    },
+    {
+      "id": "16-mobile-home",
+      "url": "/",
+      "frame": "Mobile, skip intro. Compact idle system view.",
+      "viewport": [
+        390,
+        844
+      ],
+      "reference": "16-Mobile-experience.png",
+      "sourceRect": [
+        47,
+        17,
+        456,
+        992
+      ],
+      "text": [
+        "Intelligence.",
+        "Run demo",
+        "Café pickup",
+        "Activity"
+      ],
+      "landmarks": {}
+    },
+    {
+      "id": "16-mobile-vision",
+      "url": "/modules/vision",
+      "frame": "Mobile. Show compact vision preview and bag event.",
+      "viewport": [
+        390,
+        844
+      ],
+      "reference": "16-Mobile-experience.png",
+      "sourceRect": [
+        541,
+        17,
+        456,
+        992
+      ],
+      "text": [
+        "Computer vision.",
+        "Open Agents",
+        "Bag detected"
+      ],
+      "landmarks": {}
+    },
+    {
+      "id": "16-mobile-activity",
+      "url": "/modules/vision",
+      "frame": "Mobile. Keep Vision underneath the open completed café summary sheet.",
+      "viewport": [
+        390,
+        844
+      ],
+      "reference": "16-Mobile-experience.png",
+      "sourceRect": [
+        1034,
+        17,
+        456,
+        992
+      ],
+      "text": [
+        "Activity log",
+        "Order #042 is ready.",
+        "Replay demo"
+      ],
+      "landmarks": {}
+    }
+  ]
+}

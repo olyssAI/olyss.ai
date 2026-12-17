@@ -1,0 +1,219 @@
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 59.3125rem;
+}
+.pitch {
+  padding: 3.3125rem 4.25rem 1rem;
+}
+.pitch h1 {
+  transform: scaleX(1.072);
+  transform-origin: left;
+  width: 94%;
+  font-size: 5.4375rem;
+  color: #000;
+  margin: 2rem 0 1.375rem;
+  line-height: 0.99;
+  -webkit-text-stroke: 0.025em;
+}
+.pitch p {
+  letter-spacing: 0.012em;
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  max-width: 36.875rem;
+}
+.pitch .crumb {
+  font-size: 1.1875rem;
+  font-weight: bold;
+  word-spacing: 0.12em;
+}
+.contactCore {
+  margin: 0 3.75rem 2.5rem;
+  display: flex;
+  justify-content: center;
+  padding-top: 1.6875rem;
+}
+.contactCore > div {
+  width: 25.375rem;
+  height: 27.8125rem;
+  mix-blend-mode: multiply;
+}
+.enquiry {
+  grid-column: 2;
+  grid-row: 1/3;
+  border-left: var(--rule);
+  padding: 4.3125rem 4rem 2.5rem;
+  font-size: 1.4375rem;
+  font-weight: bold;
+  letter-spacing: -0.035em;
+}
+.trap {
+  position: absolute;
+  left: -625rem;
+}
+.field {
+  display: block;
+  margin-bottom: 2.1875rem;
+}
+.field input,
+.field textarea,
+.enquiry > textarea {
+  width: 100%;
+  display: block;
+  border: 0;
+  border-bottom: 1px solid #a5afbc;
+  font-weight: 400;
+  height: 2.375rem;
+  min-height: 2rem;
+  font-size: max(1rem, 1.3125rem);
+}
+.field small {
+  color: #af192a;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.field input[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+  border-color: #af192a;
+}
+.context {
+  background: var(--pale);
+  border-radius: 0.4375rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0 1.375rem;
+  min-height: 3.75rem;
+  margin: 0.75rem 0 2.125rem;
+  font-size: 1.3125rem;
+  letter-spacing: -0.025em;
+}
+.context svg {
+  color: var(--blue);
+  width: 2.1875rem;
+  height: 2.1875rem;
+}
+.context span {
+  margin-left: auto;
+  font-size: 1.125rem;
+  color: #424b61;
+  font-weight: 400;
+}
+.picker {
+  display: grid;
+}
+.picker button {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  text-align: left;
+  font-size: max(16px, 1.1rem);
+  padding: 0.72em 0.8em;
+  border-radius: 0.45em;
+}
+.picker button .mono {
+  font-size: 0.78em;
+  color: var(--muted);
+}
+.picker button svg {
+  margin-left: auto;
+}
+.picker button:hover {
+  background: var(--ice);
+}
+.picker {
+  padding-top: 0.4em;
+}
+.picker [aria-pressed='true'] {
+  background: var(--pale);
+  color: var(--blue);
+}
+.field textarea,
+.enquiry > textarea {
+  margin-top: 0.8125rem;
+  border: 1px solid #a5afbc;
+  border-radius: 0.4375rem;
+  padding: 1.0625rem 1.5625rem;
+  height: 11.625rem;
+  resize: vertical;
+}
+.enquiry > .btn {
+  min-height: 3.625rem;
+  width: 15.375rem;
+}
+.enquiry > a,
+.enquiry p {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 1.5rem;
+}
+.enquiry p:empty {
+  display: none;
+}
+.enquiry > a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  width: fit-content;
+}
+.enquiry h2 {
+  font-size: 2.875rem;
+}
+
+@media (max-width: 767px) {
+  .contact {
+    display: flex;
+    flex-direction: column;
+  }
+  .pitch,
+  .enquiry {
+    padding: 28px var(--g);
+    border: 0;
+    font-size: 18px;
+  }
+  .pitch h1 {
+    font-size: 12vw;
+    margin: 20px 0;
+  }
+  .pitch p {
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  .pitch .crumb {
+    font-size: 14px;
+  }
+  .enquiry {
+    padding-top: 6px;
+  }
+  .field {
+    margin-bottom: 24px;
+  }
+  .field input {
+    height: 44px;
+  }
+  .context {
+    font-size: 16px;
+    padding: 10px;
+    gap: 8px;
+  }
+  .context span {
+    font-size: 15px;
+  }
+  .context svg {
+    width: 24px;
+  }
+  .field textarea {
+    padding: 12px;
+    font-size: 16px;
+  }
+  .contactCore {
+    margin: 10px;
+  }
+  .contactCore > div {
+    width: 215px;
+    height: 235px;
+  }
+}

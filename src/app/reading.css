@@ -1,0 +1,19 @@
+.reading {
+  max-width: 56rem;
+  padding: 3rem var(--g);
+}
+.reading h1 {
+  margin: 1rem 0 2rem;
+}
+.reading h2 {
+  font-size: 1.45em;
+  letter-spacing: -0.03em;
+}
+.reading p {
+  margin: 0.8rem 0 2rem;
+  line-height: 1.5;
+}
+.reading p a {
+  color: var(--blue);
+  text-decoration: underline;
+}
